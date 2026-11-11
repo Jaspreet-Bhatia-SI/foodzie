@@ -108,8 +108,9 @@ export async function createOrder(req: Request, res: Response): Promise<void> {
           totalAmount: validatedTotalAmount,
           deliveryAddress: deliveryAddress || "Not Provided",
           isCOD,
+          paymentReceived: !isCOD, // Online/UPI payments auto-marked as received without manual verification
           scheduledTime: scheduledTime ? new Date(scheduledTime) : null,
-          status: isCOD ? "Confirmed" : "Pending",
+          status: "Confirmed", // Auto-proceed: order is immediately Confirmed
           items: {
             create: secureItemsToCreate,
           },
@@ -128,8 +129,21 @@ export async function createOrder(req: Request, res: Response): Promise<void> {
     const [order] = await prisma.$transaction(transactionOps);
     console.log("Order record created:", order.id);
 
+    // 2. Pseudo-Payment & Audit Logging
+    const paymentModeLabel = isCOD ? "Cash on Delivery (COD)" : "UPI (Auto-Proceed / Pseudo Payment)";
+    console.log("=================================================");
+    console.log(`[PAYMENT AUDIT LOG] ${new Date().toISOString()}`);
+    console.log(`  ├─ Order ID:       ${order.id}`);
+    console.log(`  ├─ Customer ID:    ${customerId}`);
+    console.log(`  ├─ Vendor ID:      ${vendorId}`);
+    console.log(`  ├─ Payment Mode:   ${paymentModeLabel}`);
+    console.log(`  ├─ Amount Paid:    ₹${validatedTotalAmount}`);
+    console.log(`  ├─ Credits Used:   ₹${refundDeduct + earnedDeduct}`);
+    console.log(`  ├─ Payment Status: ${!isCOD ? "SUCCESS (Auto-proceeded, verification bypassed)" : "PENDING (Pay Cash on Delivery)"}`);
+    console.log(`  └─ Order Status:   Confirmed`);
+    console.log("=================================================");
 
-    // 2. Fetch full order to emit socket and send response
+    // 3. Fetch full order to emit socket and send response
     const fullOrder = await prisma.order.findUnique({
       where: { id: order.id },
       include: {
@@ -147,7 +161,7 @@ export async function createOrder(req: Request, res: Response): Promise<void> {
       success: true,
       message: isCOD 
         ? "Order placed successfully (Cash on Delivery)" 
-        : "Order placed successfully (Direct UPI, awaiting verification)",
+        : "Payment recorded successfully. Order confirmed!",
       foodzieOrderId: order.id,
     });
     console.log("--- ORDER CREATION SUCCESS ---");
