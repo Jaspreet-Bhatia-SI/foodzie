@@ -55,3 +55,12 @@ COMMANDS_CHEATSHEET.txt
 PROJECT_MEMORY.md
 key_secrets.txt
 Foodzie_Project_Context.md
+
+# Datasets
+*.csv
+*.CSV
+venv/
+.venv/
+__pycache__/
+*.db
+.env.*

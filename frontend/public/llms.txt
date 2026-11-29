@@ -1,0 +1,8 @@
+# Foodzie — Campus Food Delivery Platform
+
+> Full-stack university food ordering ecosystem supporting students, canteen vendors, riders, and administrators.
+
+## Platform Components
+- **Customer Web & PWA (`frontend/`)**: Next.js App Router storefront (`/`), menu browsing (`/shop`), order tracking, delivery portal (`/delivery`), and vendor tools (`/vendor`).
+- **Backend API (`backend/`)**: Node/Express & Postgres/Supabase backend services powering orders, auth, menus, and payments.
+- **Documentation Routes**: `/about`, `/contact`, `/privacy`, `/terms`, `/refunds`, `/showcase`, `/sitemap.xml`, `/robots.txt`.

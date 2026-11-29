@@ -17,11 +17,26 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://foodzie.store'),
   title: 'Foodzie — Campus Food Delivery',
   description: 'Order hot food from your university canteen in seconds.',
   manifest: '/manifest.json',
   themeColor: '#ea580c',
   keywords: ['campus food', 'university canteen', 'food delivery', 'foodzie'],
+  openGraph: {
+    type: 'website',
+    url: 'https://foodzie.store',
+    title: 'Foodzie — Campus Food Delivery',
+    description: 'Order hot food from your university canteen in seconds.',
+    siteName: 'Foodzie',
+    images: [{ url: '/hero_food_delivery.jpg', alt: 'Foodzie Campus Food Delivery' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Foodzie — Campus Food Delivery',
+    description: 'Order hot food from your university canteen in seconds.',
+    images: ['/hero_food_delivery.jpg'],
+  },
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',
